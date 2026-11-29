@@ -6,7 +6,7 @@ const pinoLogger = require('./logger');
 const path = require('path');
 
 const connectToDatabase = require('./models/db');
-const { loadData } = require("./util/import-mongo/index");
+//const { loadData } = require("./util/import-mongo/index");
 
 
 const app = express();
@@ -54,6 +54,7 @@ app.use('/api/secondchance/search', searchRoutes);
 app.use((err, req, res, next) => {
     console.error(err);
     res.status(500).send('Internal Server Error');
+    next(err);
 });
 
 app.get("/", (req, res) => {

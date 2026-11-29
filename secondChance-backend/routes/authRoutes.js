@@ -13,7 +13,7 @@ const { body, validationResult } = require('express-validator');
 const logger = pino();  // Create a Pino logger instance
 
 dotenv.config();
-const JWT_SECRET = process.env.JWT_SECRET;
+const JWT_SECRET = require('process').env.JWT_SECRET;
 
 router.post('/register', async (req, res) => {
     try {
@@ -92,7 +92,9 @@ router.post('/login', async (req, res) => {
 });
 
 // update API
-router.put('/update', async (req, res) => {
+router.put('/update', [
+    body('name').trim().notEmpty().withMessage('Name is required'),
+], async (req, res) => {
     // Task 2: Validate the input using `validationResult` and return approiate message if there is an error.
 
     const errors = validationResult(req);

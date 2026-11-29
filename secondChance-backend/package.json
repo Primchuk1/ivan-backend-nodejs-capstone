@@ -6,7 +6,9 @@
   "scripts": {
     "test": "mocha",
     "start": "node app.js",
-    "dev": "nodemon app.js"
+    "dev": "nodemon app.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "keywords": [],
   "author": "",
@@ -26,9 +28,13 @@
     "pino-pretty": "^10.3.1"
   },
   "devDependencies": {
+    "@eslint-react/eslint-plugin": "^5.30.7",
+    "@eslint/js": "^10.0.1",
     "@testing-library/jest-dom": "^6.3.0",
     "@testing-library/react": "^14.1.2",
     "chai": "^4.3.10",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
     "mocha": "^10.2.0",
     "nodemon": "^3.0.2",
     "sinon": "^17.0.1",
